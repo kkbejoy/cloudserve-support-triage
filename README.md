@@ -43,7 +43,9 @@ If PowerShell refuses to run the activate script: `Set-ExecutionPolicy -Scope Cu
 In **cmd.exe** instead of PowerShell, run `.venv\Scripts\activate.bat` (`Activate.ps1` is PowerShell-only
 and silently does nothing in cmd). After activation the prompt starts with `(.venv)`.
 
-The install is large (PyTorch, sentence-transformers) and takes several minutes.
+The install is large (PyTorch, sentence-transformers) and takes several minutes. pip goes quiet after
+`Attempting uninstall: setuptools` while it unpacks the big wheels — this is normal, not a hang. To
+watch progress instead, run it with verbose output: `pip install -v -r requirements.txt`.
 
 ### 3. Configure: copy `.env.example` and add a key
 
