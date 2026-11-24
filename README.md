@@ -40,6 +40,8 @@ pip install -r requirements.txt
 ```
 macOS/Linux: `python3 -m venv .venv` then `source .venv/bin/activate`.
 If PowerShell refuses to run the activate script: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+In **cmd.exe** instead of PowerShell, run `.venv\Scripts\activate.bat` (`Activate.ps1` is PowerShell-only
+and silently does nothing in cmd). After activation the prompt starts with `(.venv)`.
 
 The install is large (PyTorch, sentence-transformers) and takes several minutes.
 
