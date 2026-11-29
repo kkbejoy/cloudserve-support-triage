@@ -269,5 +269,12 @@ storage/      built and runtime files - not in git, created by setup and by runs
 
 ## Attribution
 
-All code in this repository was written for this project. The datasets in `data/` and the project
-brief are from the course pack. Open-source libraries are listed in `requirements.txt`.
+Much of the code, tests, prompts and documentation in this repository was drafted with an AI
+assistant (Claude, by Anthropic) and then reviewed, run and tested by me before it was merged. Design
+decisions are mine and are recorded with their evidence in `docs/decisions/`; every reported figure
+comes from a run of the harness or a script in this repository. The language models inside the
+system itself (`openai/gpt-oss-20b` for drafting and `openai/gpt-oss-120b` for fact-checking, via
+Groq) are part of the product and are described under How it works.
+
+The datasets in `data/` and the project brief are from the course pack. Open-source libraries are
+listed in `requirements.txt`.
