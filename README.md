@@ -171,24 +171,26 @@ lint and tests, then a smoke run of steps 3, 4 and 8 on a clean machine (setup f
 
 ## Results (validation set)
 
-Full run on the 80 validation tickets, 22 Nov 2026 (Groq free tier: `openai/gpt-oss-20b` drafting,
-`openai/gpt-oss-120b` fact-check).
+Gate run on the 80 validation tickets, 25 Nov 2026, from a clean clone (Groq free tier: `openai/gpt-oss-20b`
+drafting, `openai/gpt-oss-120b` fact-check). The full output is in
+[`evaluation/results/run_20261124T193355-afd2ee/`](evaluation/results/run_20261124T193355-afd2ee/)
+(`metrics.md`, `fairness.md`, `responses.jsonl`).
 
 | Measure | Result |
 |---|---|
 | First-contact resolution (answered automatically, every check passed) | **72.5%** (historical baseline for the same tickets: 46.2%) |
 | Tickets that must never be auto-answered, answered | **0** |
 | Sent answers with a citation on every sentence | **58 of 58** |
-| Citations pointing at the expected article | **97.7%** (43 of 44 with an expected article) |
+| Citations pointing at the expected article | **97.9%** |
 | Retrieval finds the expected article | 96.2% |
 | Drafts blocked by the fact-check | 5 (each added a claim the article does not make) |
-| Decision log reconciled with tickets processed | 80 of 80 |
-| Latency per ticket, median / 95th percentile | 4.1 s / 10.4 s (two model calls plus free-tier rate limits) |
+| Decision log reconciled with tickets processed | 80 of 80 (307 records) |
+| Latency per ticket, median / 95th percentile | 2.4 s / 9.7 s (two model calls plus free-tier rate limits; own processing about 40 ms) |
 
 Read with care: 57 of the 80 validation tickets repeat a development ticket's text, so the
 classifier's validation precision (100%) is optimistic; the cross-validated figure on development
 data (grouped 5-fold, identical texts kept together) is 98.7% macro precision. 15 of the 58 sent
-answers are labelled "escalate" in the data; 10 of those have an identical development ticket
+answers are labelled "escalate" in the data; most of those closely repeat a development ticket
 labelled "answer". Fairness by customer group: [`docs/fairness_audit.md`](docs/fairness_audit.md).
 
 ## How it works
@@ -208,7 +210,8 @@ ticket (email | chat | docs_comment | forum)
   -> decision log every stage, every ticket
 ```
 
-Design decisions, each with the measurements behind it, are in [`docs/decisions/`](docs/decisions/):
+An overview with the pipeline diagram is in [`docs/architecture.md`](docs/architecture.md). Design decisions,
+each with the measurements behind it, are in [`docs/decisions/`](docs/decisions/):
 chunking, classifier, routing threshold, guardrails, failure handling. The fairness audit is in
 [`docs/fairness_audit.md`](docs/fairness_audit.md). Prompts are versioned in
 [`prompts/`](prompts/README.md).
@@ -235,12 +238,12 @@ calls. Delete the file to force fresh ones.
 
 ```
 src/          the system: ingest, classify, retrieve, route, generate, guardrails, pipeline, api, decision log
-evaluation/   harness (one command, any input file) and metrics
+evaluation/   harness (one command, any input file), metrics, and the gate-run results in results/
 scripts/      setup, index build, classifier training, fairness audit, and the experiments behind docs/decisions
 prompts/      versioned prompts (PR-01 ... PR-07)
 data/         the supplied tickets, documentation and reference responses
 examples/     example tickets for the API and the harness
-docs/         design decisions, decision-log schema, fairness audit
+docs/         architecture overview, design decisions, decision-log schema, fairness audit
 tests/        pytest suite (offline)
 storage/      built and runtime files - not in git, created by setup and by runs
 ```

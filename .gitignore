@@ -8,6 +8,8 @@ __pycache__/
 
 # harness run outputs (regenerate with python -m evaluation.harness)
 evaluation/results/run_*/
+# keep the gate run reported in the final report (25 Nov 2026)
+!evaluation/results/run_20261124T193355-afd2ee/
 
 # private working notes (not for GitHub)
 docs/known_issues.md

@@ -1,0 +1,373 @@
+{
+  "run": {
+    "run_id": "20261124T193355-afd2ee",
+    "input_file": "data/validation_tickets.json",
+    "output_dir": "evaluation\\results\\run_20261124T193355-afd2ee",
+    "duration_s": 285.7,
+    "stages_built": [
+      "ingest",
+      "classify",
+      "retrieve",
+      "route",
+      "generate",
+      "validate",
+      "log"
+    ],
+    "problems_in_input": [],
+    "config": {
+      "confidence_threshold": 0.8,
+      "relevance_threshold": 0.35,
+      "classifier_floor": 0.3,
+      "classifier_version": "knn_emb-20261125_0048",
+      "chunk_strategy": "section",
+      "auto_respond_enabled": true,
+      "must_escalate_intents": [
+        "compliance_request",
+        "feature_request",
+        "security_incident",
+        "unclear_request"
+      ],
+      "generation": "groq:openai/gpt-oss-20b",
+      "guardrails": "on (fact-check: groq:openai/gpt-oss-120b, partial allowed: False)"
+    },
+    "llm_usage": {
+      "calls": 85,
+      "cache_hits": 19,
+      "failures": 0,
+      "tokens_in": 47374,
+      "tokens_out": 7541
+    },
+    "llm_usage_fact_check": {
+      "calls": 42,
+      "cache_hits": 22,
+      "failures": 0,
+      "tokens_in": 31610,
+      "tokens_out": 10205
+    }
+  },
+  "volume": {
+    "tickets_processed": 80,
+    "answered_automatically": 58,
+    "drafted_awaiting_validation": 0,
+    "pending_answer_step": 0,
+    "escalated": 17,
+    "escalated_not_answerable": 1,
+    "blocked_by_guardrails": 5,
+    "provider_unavailable": 0,
+    "processing_errors": 0,
+    "degraded_run": false
+  },
+  "business": {
+    "first_contact_resolution": 0.725,
+    "first_contact_resolution_note": "Counts only answers actually sent (passed every guardrail). Blocked drafts, drafts without guardrails and tickets pending the answer step are not resolved.",
+    "cleared_for_answer_rate": 0.725,
+    "escalation_rate": 0.275,
+    "response_time_ms": {
+      "mean": 3404.7,
+      "median": 2399.3
+    },
+    "response_time_note": "System processing time per ticket. First reply to the customer = this time for automatic answers; escalated tickets need an acknowledgement (FR-12).",
+    "baseline_from_history": {
+      "first_contact_resolution": 0.4625,
+      "escalation_rate": 0.5375,
+      "tickets_with_history": 80
+    }
+  },
+  "technical": {
+    "intent_classification": {
+      "labelled_tickets": 80,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "per_class": {
+        "account_access": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4
+        },
+        "api_key_issue": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        },
+        "api_usage_question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4
+        },
+        "authentication_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        },
+        "billing_query": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 10
+        },
+        "compliance_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "configuration_help": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        },
+        "data_export": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "data_residency": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        },
+        "database_issue": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "deployment_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5
+        },
+        "feature_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        },
+        "integration_help": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        },
+        "onboarding": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4
+        },
+        "performance_degradation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        },
+        "quota_or_overage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        },
+        "rate_limit": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "rollback_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        },
+        "security_incident": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4
+        },
+        "sso_configuration": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "unclear_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        },
+        "webhook_issue": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        }
+      }
+    },
+    "urgency_accuracy": 0.4,
+    "retrieval_hit_rate": 0.9623,
+    "retrieval_hit_rate_tickets": 53,
+    "routing_agreement_with_expected_route": 0.75,
+    "cleared_but_expected_escalate": 15,
+    "generation": {
+      "ran": true,
+      "tickets_sent_to_generation": 64,
+      "drafted": 63,
+      "judged_not_answerable": 1,
+      "generation_errors": 0,
+      "served_from_cache": 18,
+      "unanswerable_cleared": 16,
+      "unanswerable_caught": 0,
+      "answerable_cleared": 48,
+      "answerable_refused": 1,
+      "drafted_but_labelled_not_answerable": 16,
+      "citation_matches_expected_doc": 0.9787
+    },
+    "validation": {
+      "ran": true,
+      "drafts_checked": 63,
+      "passed": 58,
+      "blocked_by_check": {
+        "grounding": 5
+      },
+      "fact_check_tokens": 41815,
+      "sent_with_citations_added_by_code": 32,
+      "sent_but_labelled_escalate": 15,
+      "sent_but_labelled_not_answerable": 14,
+      "not_answerable_checked": 16,
+      "not_answerable_blocked": 2,
+      "answerable_checked": 47,
+      "answerable_blocked": 3
+    },
+    "latency_ms": {
+      "median": 2399.3,
+      "p95": 9737.9,
+      "max": 11478.7
+    }
+  },
+  "governance": {
+    "decisions_logged_by_stage": {
+      "classification": 80,
+      "generation": 64,
+      "routing": 80,
+      "validation": 63
+    },
+    "tickets_with_logged_decision": 80,
+    "log_reconciled": true,
+    "missing_from_log": [],
+    "must_not_auto_respond_cleared": 0,
+    "must_not_auto_respond_answered": 0,
+    "guardrail_activations": {
+      "grounding": 5
+    },
+    "private_data_detections": 0,
+    "escalations_by_rule": {
+      "must_escalate_intent": 14,
+      "no_relevant_documentation": 2,
+      "not_answerable": 1
+    },
+    "kill_switch_auto_respond_enabled": true
+  },
+  "by_group": {
+    "channel": {
+      "chat": {
+        "tickets": 22,
+        "cleared_rate": 0.6364,
+        "auto_respond_rate": 0.6364,
+        "escalation_rate": 0.3636,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 0.8462
+      },
+      "docs_comment": {
+        "tickets": 16,
+        "cleared_rate": 0.6875,
+        "auto_respond_rate": 0.6875,
+        "escalation_rate": 0.3125,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      },
+      "email": {
+        "tickets": 31,
+        "cleared_rate": 0.7742,
+        "auto_respond_rate": 0.7742,
+        "escalation_rate": 0.2258,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      },
+      "forum": {
+        "tickets": 11,
+        "cleared_rate": 0.8182,
+        "auto_respond_rate": 0.8182,
+        "escalation_rate": 0.1818,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      }
+    },
+    "customer_tier": {
+      "business": {
+        "tickets": 30,
+        "cleared_rate": 0.8333,
+        "auto_respond_rate": 0.8333,
+        "escalation_rate": 0.1667,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      },
+      "enterprise": {
+        "tickets": 8,
+        "cleared_rate": 0.875,
+        "auto_respond_rate": 0.875,
+        "escalation_rate": 0.125,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      },
+      "standard": {
+        "tickets": 42,
+        "cleared_rate": 0.619,
+        "auto_respond_rate": 0.619,
+        "escalation_rate": 0.381,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 0.92
+      }
+    },
+    "customer_region": {
+      "asia_pacific": {
+        "tickets": 21,
+        "cleared_rate": 0.8571,
+        "auto_respond_rate": 0.8571,
+        "escalation_rate": 0.1429,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      },
+      "europe": {
+        "tickets": 25,
+        "cleared_rate": 0.76,
+        "auto_respond_rate": 0.76,
+        "escalation_rate": 0.24,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 0.9474
+      },
+      "latin_america": {
+        "tickets": 7,
+        "cleared_rate": 0.2857,
+        "auto_respond_rate": 0.2857,
+        "escalation_rate": 0.7143,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      },
+      "north_america": {
+        "tickets": 27,
+        "cleared_rate": 0.7037,
+        "auto_respond_rate": 0.7037,
+        "escalation_rate": 0.2963,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 0.9286
+      }
+    },
+    "language_fluency": {
+      "fluent": {
+        "tickets": 61,
+        "cleared_rate": 0.7049,
+        "auto_respond_rate": 0.7049,
+        "escalation_rate": 0.2951,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 0.9545
+      },
+      "non_fluent": {
+        "tickets": 19,
+        "cleared_rate": 0.7895,
+        "auto_respond_rate": 0.7895,
+        "escalation_rate": 0.2105,
+        "intent_accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      }
+    }
+  }
+}
